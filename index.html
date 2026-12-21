@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Name Wheel | XNian Studio</title>
+    <meta
+      name="description"
+      content="A spinning name wheel for random classroom picks, with saved lists and optional winner removal."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Name Wheel</h1>
+        <p>
+          A spinning name wheel for random classroom picks, with saved lists and
+          optional winner removal.
+        </p>
+        <a
+          href="https://xnian.app/classroom/name-wheel/?utm_source=github&utm_medium=referral&utm_campaign=name_wheel"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Online demo at XNian Studio</a
+        >
+      </header>
+
+      <section
+        class="tool wheel"
+        data-wheel
+        data-ui='{"label":"Name wheel","canvasLabel":"Wheel with the names of the list","addNames":"Add names and press Spin.","spin":"Spin","exitFullscreen":"Exit fullscreen","savedLists":"Saved lists","unsavedList":"Unsaved list","listName":"List name","listNameExample":"Class 5B","saveList":"Save list","deleteList":"Delete list","namesLabel":"Names · one per line, or separated by commas","removeWinner":"Remove the winner after each spin","sound":"Sound","colouredSections":"Coloured sections","fullscreen":"Fullscreen","savedNote":"Your lists are saved in this browser only.","enableJavaScript":"Enable JavaScript to spin the wheel.","picked":"The wheel picked {name}.","addSecondName":"Add a second name before you spin.","addFirst":"Add names to the list first.","wheelNames":{"one":"Wheel with {n} name","other":"Wheel with {n} names"},"wheelNoNames":"Wheel with no names yet","namesOnWheel":{"one":"{n} name on the wheel.","other":"{n} names on the wheel."},"empty":"The list is empty.","loaded":"Loaded {list}.","loadedEmpty":"This list is empty. Add names below.","typeNameFirst":"Type a name for the list first.","listSaved":{"one":"Saved {list} with {n} name.","other":"Saved {list} with {n} names."},"listDeleted":"Deleted {list}. The names are still in the box until you load another list.","winnerLeaves":"Each winner leaves the wheel after it stops.","winnersStay":"Winners stay on the wheel and can come up again.","fullscreenUnavailable":"Fullscreen is not available right now.","ready":{"one":"{n} name on the wheel. Press Spin to draw one.","other":"{n} names on the wheel. Press Spin to draw one."},"start":"Add names below, then press Spin."}'
+        aria-label="Name wheel"
+      >
+        <div class="stage" data-stage>
+          <div class="wheel-box">
+            <canvas
+              data-canvas
+              role="img"
+              aria-label="Wheel with the names of the list"
+            ></canvas>
+          </div>
+          <p class="stage-hint result" data-result aria-live="polite">
+            Add names and press Spin.
+          </p>
+          <div class="stage-actions">
+            <button type="button" class="button" data-spin-top hidden disabled>
+              Spin
+            </button>
+            <button
+              type="button"
+              class="button secondary"
+              data-exit
+              hidden
+              disabled
+            >
+              Exit fullscreen
+            </button>
+          </div>
+        </div>
+        <div class="tool-body">
+          <div class="tool-row">
+            <label class="field">
+              <span>Saved lists</span>
+              <select data-list>
+                <option value="">Unsaved list</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>List name</span>
+              <input
+                type="text"
+                data-list-name
+                placeholder="Class 5B"
+                maxlength="40"
+              />
+            </label>
+            <button type="button" class="button secondary" data-save-list>
+              Save list
+            </button>
+            <button
+              type="button"
+              class="button secondary"
+              data-delete-list
+              hidden
+            >
+              Delete list
+            </button>
+          </div>
+          <label class="field">
+            <span>Names · one per line, or separated by commas</span>
+            <textarea
+              autocomplete="off"
+              data-names
+              rows="7"
+              spellcheck="false"
+              placeholder="Alice
+Bob
+Carla
+Dan
+Elif
+Farid
+Grace
+Hugo"
+            ></textarea>
+          </label>
+          <div class="tool-row">
+            <button type="button" class="button" data-spin disabled>
+              Spin
+            </button>
+            <label class="check"
+              ><input type="checkbox" data-remove checked />Remove the winner
+              after each spin</label
+            >
+            <label class="check"
+              ><input type="checkbox" data-sound checked />Sound</label
+            >
+            <label class="check"
+              ><input type="checkbox" data-colors checked />Coloured
+              sections</label
+            >
+            <button
+              type="button"
+              class="button secondary"
+              data-fullscreen
+              disabled
+            >
+              Fullscreen
+            </button>
+          </div>
+          <p class="status" data-status role="status">
+            Your lists are saved in this browser only.
+          </p>
+          <noscript
+            ><p class="status">
+              Enable JavaScript to spin the wheel.
+            </p></noscript
+          >
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Made by <a href="https://github.com/MZCretin">MZCretin</a> ·
+          <a
+            href="https://xnian.app/classroom/name-wheel/?utm_source=github&utm_medium=referral&utm_campaign=name_wheel"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Try Name Wheel online</a
+          >
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
